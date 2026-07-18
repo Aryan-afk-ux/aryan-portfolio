@@ -299,6 +299,137 @@
     border-radius:3px;
   }
 
+  /* ---------- CASE STUDY (expandable) ---------- */
+  details.case-study{
+    margin-top:16px;
+  }
+  details.case-study summary{
+    cursor:pointer;
+    list-style:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--teal);
+    letter-spacing:0.04em;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 0;
+  }
+  details.case-study summary::-webkit-details-marker{ display:none; }
+  details.case-study summary::before{
+    content:"+";
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:16px; height:16px;
+    border:1px solid var(--teal);
+    border-radius:50%;
+    font-size:11px;
+    line-height:1;
+    transition:transform 0.15s ease;
+  }
+  details.case-study[open] summary::before{
+    content:"–";
+  }
+  details.case-study summary:hover{ color:var(--ink); }
+  .case-body{
+    margin-top:6px;
+    padding:20px 22px;
+    background:var(--paper-2);
+    border-left:2px solid var(--gold);
+    border-radius:2px;
+  }
+  .case-block{ margin-bottom:16px; }
+  .case-block:last-child{ margin-bottom:0; }
+  .case-block h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 6px;
+  }
+  .case-block p{
+    margin:0;
+    font-size:14.5px;
+    color:var(--text);
+    line-height:1.6;
+  }
+  .case-block p em{ color:var(--teal); font-style:italic; }
+
+  /* ---------- DASHBOARD DEMO ---------- */
+  .dash-filters{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-bottom:20px;
+  }
+  .dash-filter-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--text-soft);
+    border-radius:20px;
+    cursor:pointer;
+    transition:all 0.15s ease;
+  }
+  .dash-filter-btn:hover{ border-color:var(--teal); color:var(--ink); }
+  .dash-filter-btn.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .dash-kpis{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:22px;
+  }
+  .dash-kpi{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:14px 16px;
+  }
+  .dash-kpi-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+    margin-bottom:6px;
+  }
+  .dash-kpi-value{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:22px;
+    color:var(--ink);
+  }
+  .dash-charts{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:16px;
+  }
+  .dash-chart-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:16px;
+  }
+  .dash-chart-title{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:10px;
+  }
+  @media (max-width:760px){
+    .dash-kpis{ grid-template-columns:repeat(2,1fr); }
+    .dash-charts{ grid-template-columns:1fr; }
+  }
+
   /* ---------- CERTIFICATIONS TABLE ---------- */
   .cert-table{
     width:100%;
@@ -548,21 +679,91 @@
       </div>
     </div>
     <div class="proj-list">
-      <div class="proj">
+      <div class="proj proj--case">
         <div class="proj-tag">RESEARCH</div>
         <div>
           <h3>Digital Payments and Consumer Adoption in India</h3>
           <p>Co-authored an international research paper examining UPI adoption, fintech growth, and shifting consumer behaviour around digital payments. Analysed secondary data from RBI and NPCI reports to build the paper's core arguments.</p>
           <div class="stack">Secondary Research · RBI/NPCI Data · Consumer Behaviour</div>
           <span class="result">Published — IJETRM, April 2026</span>
+
+          <details class="case-study">
+            <summary>Read the full case study</summary>
+            <div class="case-body">
+              <div class="case-block">
+                <h4>The question</h4>
+                <p>India's digital payments volumes have grown enormously since UPI launched, but adoption isn't even — large segments, especially older and rural consumers, remain on the periphery. We set out to understand what's actually driving adoption, where it's stalling, and why, across three lenses: trust and security perception, ease of use and accessibility, and the role of economic incentives.</p>
+              </div>
+              <div class="case-block">
+                <h4>Approach</h4>
+                <p>Co-authored with faculty and peers in the Department of Management, the study used a descriptive, comparative research design built entirely on secondary data — RBI and NPCI reports, industry research from BCG, McKinsey, Deloitte, and PwC, and peer-reviewed academic literature. My contribution focused on structuring this data across the three analytical dimensions and building the argument connecting them.</p>
+              </div>
+              <div class="case-block">
+                <h4>What we found</h4>
+                <p><strong>Trust:</strong> 38% of non-adopters cited fraud fear as their main concern, but trust rose sharply with usage — over 82% of consumers using digital payments for more than a year reported confidence in the systems, showing trust is built through experience rather than upfront guarantees.</p>
+                <p><strong>Accessibility:</strong> UPI now accounts for over 75% of retail digital transaction volume, driven by its simplicity and zero cost — but usability research found rural, first-time, and elderly users still face real friction from incomplete language localization and inconsistent internet connectivity.</p>
+                <p><strong>Incentives:</strong> Cashback and loyalty rewards remain a major driver for younger users (64% in the 18-35 bracket), while government-led direct benefit transfers have quietly onboarded millions of previously unbanked citizens to their first digital transaction.</p>
+              </div>
+              <div class="case-block">
+                <h4>Outcome</h4>
+                <p>The paper concludes that closing the remaining adoption gap needs coordinated action — not just better technology, but sustained digital literacy programs, deeper language localization, and stronger grievance redressal — rather than any single fix. It was published in <strong>IJETRM, Volume 10, Issue 4 (April 2026)</strong>.</p>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
-      <div class="proj">
+      <div class="proj proj--case">
         <div class="proj-tag">ANALYTICS</div>
         <div>
           <h3>Business Analytics &amp; Data Visualization</h3>
           <p>Built interactive dashboards from raw business datasets, cleaning and structuring data in Excel before modelling it visually in Tableau to surface trends decision-makers could act on.</p>
           <div class="stack">Excel · Tableau · Dashboarding</div>
+
+          <details class="case-study">
+            <summary>Open the live dashboard demo</summary>
+            <div class="case-body">
+              <p style="margin:0 0 18px; font-size:13.5px; color:var(--text-soft);">Built with sample retail data to demonstrate the same dashboarding workflow — clean the data, model it, make it interactive. Click a region below to filter every chart and KPI live.</p>
+
+              <div class="dash-filters" id="dashFilters">
+                <button class="dash-filter-btn active" data-region="All">All Regions</button>
+                <button class="dash-filter-btn" data-region="North">North</button>
+                <button class="dash-filter-btn" data-region="South">South</button>
+                <button class="dash-filter-btn" data-region="East">East</button>
+                <button class="dash-filter-btn" data-region="West">West</button>
+              </div>
+
+              <div class="dash-kpis" id="dashKpis">
+                <div class="dash-kpi">
+                  <div class="dash-kpi-label">Total Revenue</div>
+                  <div class="dash-kpi-value" id="kpiRevenue">₹0</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-label">YoY Growth</div>
+                  <div class="dash-kpi-value" id="kpiGrowth">0%</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-label">Top Category</div>
+                  <div class="dash-kpi-value" id="kpiTopCat">—</div>
+                </div>
+                <div class="dash-kpi">
+                  <div class="dash-kpi-label">Avg Order Value</div>
+                  <div class="dash-kpi-value" id="kpiAOV">₹0</div>
+                </div>
+              </div>
+
+              <div class="dash-charts">
+                <div class="dash-chart-card">
+                  <div class="dash-chart-title">Monthly Revenue Trend</div>
+                  <canvas id="dashLineChart" height="180"></canvas>
+                </div>
+                <div class="dash-chart-card">
+                  <div class="dash-chart-title">Revenue by Category</div>
+                  <canvas id="dashDonutChart" height="180"></canvas>
+                </div>
+              </div>
+              <p style="margin:14px 0 0; font-size:11.5px; color:var(--text-soft); font-family:'IBM Plex Mono', monospace;">Sample dataset for demonstration purposes only.</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="proj">
@@ -672,6 +873,105 @@
     </div>
   </div>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+(function(){
+  // Sample demo dataset — for demonstration purposes only, not real business data.
+  var dataset = {
+    months: ["Jan","Feb","Mar","Apr","May","Jun"],
+    regions: {
+      All:   { revenue:[420,460,510,495,560,610], total: 3055000, growth: 18, aov: 2450, cats: {Electronics:34, Apparel:27, Home:21, Grocery:18} },
+      North: { revenue:[140,150,165,160,180,195], total: 990000,  growth: 21, aov: 2600, cats: {Electronics:40, Apparel:24, Home:20, Grocery:16} },
+      South: { revenue:[110,125,135,130,150,160], total: 810000,  growth: 15, aov: 2300, cats: {Electronics:30, Apparel:32, Home:22, Grocery:16} },
+      East:  { revenue:[85,92,100,98,108,118],    total: 601000,  growth: 12, aov: 2150, cats: {Electronics:26, Apparel:24, Home:24, Grocery:26} },
+      West:  { revenue:[85,93,110,107,122,137],   total: 654000,  growth: 24, aov: 2500, cats: {Electronics:36, Apparel:22, Home:20, Grocery:22} }
+    }
+  };
+
+  var lineCtx = document.getElementById('dashLineChart');
+  var donutCtx = document.getElementById('dashDonutChart');
+  if(!lineCtx || !donutCtx || typeof Chart === 'undefined') return;
+
+  var navy = '#1F3864', teal = '#3D6E6A', gold = '#C89B3C', slate='#8b8b86';
+
+  var lineChart = new Chart(lineCtx, {
+    type:'line',
+    data:{
+      labels:dataset.months,
+      datasets:[{
+        label:'Revenue (₹ thousands)',
+        data:dataset.regions.All.revenue,
+        borderColor:navy,
+        backgroundColor:'rgba(31,56,100,0.08)',
+        tension:0.35,
+        fill:true,
+        pointBackgroundColor:navy,
+        pointRadius:4
+      }]
+    },
+    options:{
+      responsive:true,
+      plugins:{ legend:{ display:false } },
+      scales:{
+        y:{ beginAtZero:false, grid:{ color:'#EFEBE1' }, ticks:{ color:slate, font:{size:11} } },
+        x:{ grid:{ display:false }, ticks:{ color:slate, font:{size:11} } }
+      }
+    }
+  });
+
+  var donutChart = new Chart(donutCtx, {
+    type:'doughnut',
+    data:{
+      labels:Object.keys(dataset.regions.All.cats),
+      datasets:[{
+        data:Object.values(dataset.regions.All.cats),
+        backgroundColor:[navy, teal, gold, '#C4BEA9'],
+        borderWidth:2,
+        borderColor:'#FFFFFF'
+      }]
+    },
+    options:{
+      responsive:true,
+      cutout:'62%',
+      plugins:{
+        legend:{ position:'bottom', labels:{ color:slate, font:{size:11}, boxWidth:10, padding:12 } }
+      }
+    }
+  });
+
+  function fmtINR(n){
+    return '₹' + n.toLocaleString('en-IN');
+  }
+
+  function updateDashboard(region){
+    var d = dataset.regions[region];
+    document.getElementById('kpiRevenue').textContent = fmtINR(d.total);
+    document.getElementById('kpiGrowth').textContent = d.growth + '%';
+    document.getElementById('kpiAOV').textContent = fmtINR(d.aov);
+    var topCat = Object.entries(d.cats).sort(function(a,b){ return b[1]-a[1]; })[0][0];
+    document.getElementById('kpiTopCat').textContent = topCat;
+
+    lineChart.data.datasets[0].data = d.revenue;
+    lineChart.update();
+
+    donutChart.data.labels = Object.keys(d.cats);
+    donutChart.data.datasets[0].data = Object.values(d.cats);
+    donutChart.update();
+  }
+
+  updateDashboard('All');
+
+  var filterBtns = document.querySelectorAll('.dash-filter-btn');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      updateDashboard(btn.getAttribute('data-region'));
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
